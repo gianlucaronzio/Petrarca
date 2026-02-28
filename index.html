@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Applicazione didattica interattiva sul Canzoniere di Petrarca: struttura, manoscritti, Laura, dissidio interiore, figure retoriche, quiz. Per il Liceo delle Scienze Umane.">
+<meta name="author" content="Materiale didattico — Terza Liceo delle Scienze Umane">
+<meta property="og:title" content="Il Canzoniere di Petrarca">
+<meta property="og:description" content="Applicazione didattica interattiva: sezioni tematiche, testi commentati, tabelle comparative, quiz a 30 domande.">
+<meta property="og:type" content="website">
+<title>Il Canzoniere di Petrarca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #b8860b;
+    --gold-light: #d4a843;
+    --cream: #fdf6e3;
+    --parchment: #f5e6c8;
+    --brown-dark: #2c1a0e;
+    --brown-mid: #5c3a1e;
+    --brown-light: #8b5e3c;
+    --ink: #1a1209;
+    --accent: #8b1a1a;
+    --shadow: rgba(44,26,14,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--brown-dark);
+    color: var(--parchment);
+    text-align: center;
+    padding: 2.5rem 1rem 2rem;
+    border-bottom: 4px solid var(--gold);
+    position: relative;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(184,134,11,0.04) 10px, rgba(184,134,11,0.04) 20px);
+    pointer-events: none;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    letter-spacing: 0.02em;
+    color: var(--gold-light);
+    text-shadow: 1px 2px 8px rgba(0,0,0,0.5);
+  }
+  header p {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    color: #d4b896;
+    font-style: italic;
+    letter-spacing: 0.05em;
+  }
+  header .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #e0c89a;
+    margin-top: 0.3rem;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--brown-mid);
+    padding: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--gold);
+  }
+  nav button {
+    background: none;
+    border: none;
+    color: #d4b896;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  nav button:hover { background: rgba(184,134,11,0.2); color: var(--gold-light); }
+  nav button.active { background: var(--gold); color: var(--brown-dark); }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1.2rem;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: var(--brown-dark);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  /* CARDS */
+  .card {
+    background: #fff;
+    border: 1px solid #e0cfa0;
+    border-radius: 4px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--brown-mid);
+    margin-bottom: 0.7rem;
+  }
+  .card p, .card li {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #2c2015;
+  }
+  .card ul { padding-left: 1.2rem; }
+  .card li { margin-bottom: 0.4rem; }
+
+  /* VERSE */
+  .verse {
+    background: var(--parchment);
+    border-left: 4px solid var(--gold);
+    border-radius: 2px;
+    padding: 0.9rem 1.2rem;
+    margin: 1rem 0;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: var(--brown-dark);
+  }
+  .verse cite {
+    display: block;
+    font-style: normal;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.78rem;
+    color: var(--brown-light);
+    margin-top: 0.5rem;
+    text-align: right;
+    letter-spacing: 0.04em;
+  }
+
+  /* TWO COLUMNS */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media(max-width:600px){ .two-col { grid-template-columns:1fr; } }
+
+  /* GLOSSARY */
+  .glossary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media(max-width:600px){ .glossary-grid { grid-template-columns:1fr; } }
+  .gloss-item {
+    background: #fff;
+    border: 1px solid #e0cfa0;
+    border-top: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 1px 5px var(--shadow);
+  }
+  .gloss-item dt {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--brown-mid);
+    margin-bottom: 0.35rem;
+  }
+  .gloss-item dd {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #3a2710;
+  }
+
+  /* QUIZ */
+  .quiz-wrap {
+    background: #fff;
+    border: 1px solid #e0cfa0;
+    border-radius: 6px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px var(--shadow);
+  }
+  .quiz-progress {
+    font-size: 0.8rem;
+    color: var(--brown-light);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .quiz-progress-bar {
+    height: 4px;
+    background: #e8dcc0;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .quiz-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--brown-dark);
+    margin-bottom: 1.3rem;
+    line-height: 1.6;
+  }
+  .quiz-options { list-style: none; padding: 0; }
+  .quiz-options li {
+    margin-bottom: 0.7rem;
+  }
+  .quiz-options button {
+    width: 100%;
+    text-align: left;
+    background: var(--cream);
+    border: 1.5px solid #d4b896;
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.93rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    line-height: 1.5;
+  }
+  .quiz-options button:hover:not(:disabled) { background: var(--parchment); border-color: var(--gold); }
+  .quiz-options button.correct { background: #e6f4ea; border-color: #3a8a50; color: #1a4d2a; font-weight: 700; }
+  .quiz-options button.wrong { background: #fdecea; border-color: #c0392b; color: #7b1a14; }
+  .quiz-options button:disabled { cursor: default; }
+
+  .quiz-feedback {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: #e6f4ea; border-left: 3px solid #3a8a50; color: #1a4d2a; }
+  .quiz-feedback.wrong { background: #fdecea; border-left: 3px solid #c0392b; color: #7b1a14; }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    gap: 1rem;
+  }
+  .btn {
+    background: var(--brown-mid);
+    color: var(--parchment);
+    border: none;
+    padding: 0.65rem 1.4rem;
+    border-radius: 4px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: var(--brown-dark); }
+  .btn:disabled { background: #b0a090; cursor: default; }
+  .btn-gold { background: var(--gold); color: var(--brown-dark); }
+  .btn-gold:hover { background: var(--gold-light); }
+
+  .quiz-score {
+    text-align: center;
+    padding: 2rem;
+  }
+  .quiz-score h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--brown-dark);
+    margin-bottom: 1rem;
+  }
+  .quiz-score .score-num {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+  }
+  .quiz-score p { color: var(--brown-light); margin-top: 0.5rem; font-size: 0.95rem; }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--brown-light);
+    font-size: 0.8rem;
+    border-top: 1px solid #e0cfa0;
+    margin-top: 3rem;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Il Canzoniere di Petrarca</h1>
+  <p class="subtitle"><em>Rerum vulgarium fragmenta</em></p>
+  <p>Guida per la terza classe &mdash; Liceo delle Scienze Umane</p>
+</header>
+
+<nav id="mainNav">
+  <button class="active" onclick="showSection('struttura')">Struttura</button>
+  <button onclick="showSection('manoscritti')">Manoscritti</button>
+  <button onclick="showSection('laura')">Amore per Laura</button>
+  <button onclick="showSection('laurabeatrice')">Laura e Beatrice</button>
+  <button onclick="showSection('dissidio')">Dissidio interiore</button>
+  <button onclick="showSection('tempo')">Fuga del tempo</button>
+  <button onclick="showSection('ultimaparola')">L'ultima parola</button>
+  <button onclick="showSection('paesaggio')">Paesaggio</button>
+  <button onclick="showSection('lingua')">Monolinguismo</button>
+  <button onclick="showSection('classici')">Autori classici</button>
+  <button onclick="showSection('figure')">Figure retoriche</button>
+  <button onclick="showSection('quiz')">Quiz</button>
+</nav>
+
+<main>
+
+<!-- STRUTTURA -->
+<div id="struttura" class="section active">
+  <h2 class="section-title">Struttura e titolo</h2>
+  <div class="card">
+    <h3>Il titolo</h3>
+    <p>Il titolo latino ufficiale, scelto da Petrarca stesso, è <strong>Rerum vulgarium fragmenta</strong> («Frammenti di cose in volgare»). Il termine <em>fragmenta</em> non è casuale: allude alla frammentazione dell'io lirico, alla dispersione interiore del poeta, incapace di raccogliersi in un'unità armonica. Il titolo volgare <em>Canzoniere</em> è di uso moderno.</p>
+  </div>
+  <div class="card">
+    <h3>La struttura complessiva</h3>
+    <p>L'opera raccoglie <strong>366 componimenti</strong> (numero che richiama i giorni dell'anno bisestile, suggerendo un'idea di totalità e ciclicità dell'esperienza amorosa). Si articola in due parti:</p>
+    <ul>
+      <li><strong>In vita di Madonna Laura</strong> (rime 1–263): componimenti scritti quando Laura era ancora in vita.</li>
+      <li><strong>In morte di Madonna Laura</strong> (rime 264–366): componimenti dopo la morte di Laura, avvenuta il 6 aprile 1348 per la peste nera.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Le forme metriche</h3>
+    <div class="two-col">
+      <div>
+        <p><strong>Sonetti</strong>: 317 componimenti, la forma prevalente. Schema ABBA ABBA + CDE CDE (o varianti).</p>
+      </div>
+      <div>
+        <p><strong>Canzoni</strong>: 29, tra cui le più elaborate (es. «Chiare, fresche et dolci acque», «Italia mia»). Struttura strofica complessa.</p>
+      </div>
+    </div>
+    <p style="margin-top:0.8rem;">Compaiono anche <strong>sestine</strong> (9), <strong>ballate</strong> (7) e <strong>madrigali</strong> (4).</p>
+  </div>
+</div>
+
+<!-- MANOSCRITTI -->
+<div id="manoscritti" class="section">
+  <h2 class="section-title">I manoscritti</h2>
+  <div class="card">
+    <h3>Il manoscritto autografo</h3>
+    <p>Petrarca lavorò al <em>Canzoniere</em> per oltre quarant'anni, dal 1336 fino agli ultimi anni di vita (morì nel 1374). Il manoscritto autografo più importante è il cosiddetto <strong>Codice Vaticano Latino 3195</strong>, conservato nella Biblioteca Apostolica Vaticana. È un documento eccezionale perché scritto in parte di pugno del poeta, con correzioni, varianti e annotazioni marginali che testimoniano il processo di elaborazione.</p>
+  </div>
+  <div class="card">
+    <h3>Le redazioni successive</h3>
+    <p>Gli studiosi hanno ricostruito almeno <strong>quattro redazioni</strong> principali del Canzoniere, chiamate con lettere convenzionali (α, β, γ, δ). Petrarca continuò a rivedere l'ordine e la composizione dei testi fino alla fine. Questa tensione verso una forma mai definitiva riflette il dissidio interiore del poeta.</p>
+  </div>
+  <div class="card">
+    <h3>Il Codice degli abbozzi (Vat. Lat. 3196)</h3>
+    <p>Accanto al manoscritto principale, il <strong>Codice Vaticano Latino 3196</strong>, detto «degli abbozzi», contiene bozze e appunti che mostrano Petrarca al lavoro. Grazie a questi testi è possibile seguire l'evoluzione stilistica e tematica dell'opera nel corso dei decenni.</p>
+  </div>
+  <div class="card">
+    <h3>La tradizione testuale</h3>
+    <p>Dopo la morte di Petrarca, il <em>Canzoniere</em> conobbe una diffusione straordinaria grazie alla circolazione di copie manoscritte. La prima edizione a stampa fu realizzata a Venezia nel <strong>1470</strong> da Vindelino da Spira. La diffusione manoscritta e poi tipografica contribuì a fare del testo un modello irrinunciabile per tutta la lirica europea.</p>
+  </div>
+</div>
+
+<!-- LAURA -->
+<div id="laura" class="section">
+  <h2 class="section-title">L'amore per Laura</h2>
+
+  <div class="card">
+    <h3>Chi è Laura</h3>
+    <p>Petrarca colloca il primo incontro con Laura il <strong>6 aprile 1327</strong>, nella chiesa di Santa Chiara ad Avignone, un Venerdì Santo. La scelta della data non è casuale: il giorno della Passione di Cristo diventa anche il giorno della passione amorosa del poeta. L'identità reale di Laura è incerta; la tradizione la identifica con Laure de Noves, ma Petrarca non fornisce mai dati precisi. Il nome stesso è già un programma poetico: <em>Laura</em> rimanda al <em>lauro</em> (l'alloro), pianta sacra ad Apollo e simbolo della gloria letteraria. Laura è dunque insieme donna reale e costruzione simbolica: il poeta ama una persona concreta, ma attraverso di lei insegue anche la propria aspirazione alla fama.</p>
+  </div>
+
+  <div class="card">
+    <h3>I temi chiave: tavola sinottica</h3>
+    <p style="font-size:0.88rem;color:var(--brown-light);margin-bottom:1rem;">I principali aspetti del rapporto con Laura nel Canzoniere, secondo la prospettiva critica di Baldi-Giusso.</p>
+    <table style="width:100%;border-collapse:collapse;font-size:0.88rem;line-height:1.65;">
+      <thead>
+        <tr style="background:var(--brown-dark);color:var(--parchment);">
+          <th style="padding:0.6rem 0.9rem;text-align:left;font-family:'Playfair Display',serif;font-weight:600;">Tema</th>
+          <th style="padding:0.6rem 0.9rem;text-align:left;font-family:'Playfair Display',serif;font-weight:600;">Contenuto</th>
+          <th style="padding:0.6rem 0.9rem;text-align:left;font-family:'Playfair Display',serif;font-weight:600;">Effetto sull'io poetico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#fff;">
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;font-weight:700;color:var(--brown-mid);">Amore non corrisposto</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Laura non cede, non rifiuta del tutto: la sua risposta è sempre ambigua. L'amore non si realizza né si chiude.</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Genera un desiderio perpetuo, senza approdo. Il poeta è bloccato in un'attesa che non finisce mai.</td>
+        </tr>
+        <tr style="background:var(--cream);">
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;font-weight:700;color:var(--brown-mid);">Fisicità di Laura</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Il poeta descrive con precisione i capelli d'oro, gli occhi, le mani, il passo, la voce. Laura ha un corpo reale e sensibile.</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">La bellezza fisica attrae e turba. Condanna il poeta a un amore terreno che la ragione e la fede condannano.</td>
+        </tr>
+        <tr style="background:#fff;">
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;font-weight:700;color:var(--brown-mid);">Bellezza e caducità</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">La bellezza di Laura è destinata a svanire con il tempo. Già «in vita» il poeta teme la perdita.</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Introduce la malinconia anche nei momenti di gioia. Il possesso è già perdita anticipata.</td>
+        </tr>
+        <tr style="background:#fff;">
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;font-weight:700;color:var(--brown-mid);">Laura in morte</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Dopo il 1348 Laura appare in sogno, consola, parla. La sua presenza si spiritualizza ma non scompare.</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Il lutto non guarisce. La memoria di Laura mantiene vivo il dolore e il desiderio, anche oltre la morte.</td>
+        </tr>
+        <tr style="background:var(--cream);">
+          <td style="padding:0.6rem 0.9rem;font-weight:700;color:var(--brown-mid);">Laura e il lauro</td>
+          <td style="padding:0.6rem 0.9rem;">Il nome Laura richiama il lauro, simbolo di gloria poetica. Amando Laura, Petrarca coltiva anche la propria ambizione letteraria.</td>
+          <td style="padding:0.6rem 0.9rem;">L'amore si intreccia con la sete di fama. Il Canzoniere nasce anche da questo nesso tra passione e autoaffermazione.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Laura in vita e Laura in morte</h3>
+    <p>Nella <strong>prima parte del Canzoniere</strong> (rime 1–263), Laura è una donna viva: il poeta la osserva, la descrive, ne segue ogni gesto. Non è mai passiva: i suoi sguardi, i suoi silenzi, il suo rifiuto sono oggetto di interpretazione continua. È anche una presenza morale: la sua virtù è lo specchio in cui il poeta vede la propria incapacità di dominarsi.</p>
+    <p style="margin-top:0.8rem;">Nella <strong>seconda parte</strong> (rime 264–366), dopo la morte per peste del 6 aprile 1348, Laura cambia registro: appare in sogno, parla con dolcezza, offre consolazione. La sua figura si fa meno concreta e più rarefatta. Ma la morte di Laura <strong>non risolve il dissidio del poeta</strong>. L'amore non si trasforma in pace spirituale: rimane una ferita aperta. Il Canzoniere si chiude con la canzone alla Vergine (CCCLXVI), in cui Petrarca implora Maria di intercedere per la salvezza della sua anima, ammettendo implicitamente che la sua vita è stata dominata da una passione che non lo ha condotto a Dio.</p>
+  </div>
+</div>
+
+<!-- LAURA E BEATRICE -->
+<div id="laurabeatrice" class="section">
+  <h2 class="section-title">Laura e Beatrice</h2>
+
+  <div class="card">
+    <h3>Il confronto</h3>
+    <p>Il raffronto tra Laura e Beatrice è uno dei punti di riferimento obbligati della critica letteraria italiana. Le due figure nascono da esperienze biografiche reali — entrambi i poeti amano una donna concreta, entrambe le donne muoiono prima di loro — ma il modo in cui vengono costruite letterariamente è profondamente diverso. Dante trasforma Beatrice in uno strumento del piano divino di salvezza; Petrarca non riesce a fare di Laura nulla di simile. Laura rimane, anche dopo la morte, una donna: bellissima, consolante, ma non redentrice. È questa differenza fondamentale a segnare il confine tra due visioni del mondo: quella medievale di Dante, in cui l'amore terreno può ordinatamente condurre a Dio, e quella moderna e inquieta di Petrarca, in cui l'amore resta un nodo irrisolto fino alla fine.</p>
+  </div>
+
+  <div class="card">
+    <h3>Tavola comparativa</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:0.88rem;line-height:1.65;">
+      <thead>
+        <tr style="background:var(--brown-dark);color:var(--parchment);">
+          <th style="padding:0.6rem 0.9rem;text-align:left;font-family:'Playfair Display',serif;font-weight:600;">Aspetto</th>
+          <th style="padding:0.6rem 0.9rem;text-align:left;font-family:'Playfair Display',serif;font-weight:600;">Beatrice (Dante)</th>
+          <th style="padding:0.6rem 0.9rem;text-align:left;font-family:'Playfair Display',serif;font-weight:600;">Laura (Petrarca)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#fff;">
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;font-weight:700;color:var(--brown-mid);">Natura della figura</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Donna reale trasfigurata in figura teologica. Già nella <em>Vita nova</em> il suo saluto ha valore di salvezza.</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Donna reale che rimane tale anche dopo la morte. Non viene mai elevata a simbolo religioso compiuto.</td>
+        </tr>
+        <tr style="background:var(--cream);">
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;font-weight:700;color:var(--brown-mid);">Funzione nell'opera</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Guida Dante verso il Paradiso. Rappresenta la Grazia divina e la Teologia. La sua funzione è escatologica.</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Oggetto di desiderio e causa di tormento. Dopo la morte consola il poeta in sogno, ma non lo guida verso Dio.</td>
+        </tr>
+        <tr style="background:#fff;">
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;font-weight:700;color:var(--brown-mid);">L'amore come via</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">L'amore per Beatrice è pienamente ordinato a Dio: amare lei significa avvicinarsi a Dio. È una via di elevazione spirituale.</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">L'amore per Laura è un ostacolo alla pace dell'anima, non una via verso Dio. Il poeta lo sa e non riesce a liberarsene.</td>
+        </tr>
+        <tr style="background:var(--cream);">
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;font-weight:700;color:var(--brown-mid);">Presenza dopo la morte</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Beatrice appare nella <em>Commedia</em> come presenza reale nel regno della beatitudine, non come visione o sogno.</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Laura appare in sogno, in visione rarefatta. La sua presenza è memoria soggettiva del poeta, non realtà oggettiva.</td>
+        </tr>
+        <tr style="background:#fff;">
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;font-weight:700;color:var(--brown-mid);">Fisicità</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Beatrice ha una presenza luminosa e incorporea. Il suo corpo non è mai descritto con attenzione sensibile.</td>
+          <td style="padding:0.6rem 0.9rem;border-bottom:1px solid #e8dcc0;">Laura ha capelli, occhi, mani, voce, passo: il poeta la descrive fisicamente in decine di componimenti. Laura è più terrena di Beatrice.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ULTIMA PAROLA -->
+<div id="ultimaparola" class="section">
+  <h2 class="section-title">L'ultima parola del Canzoniere: la pace che il poeta non trova</h2>
+
+  <div class="card">
+    <h3>La canzone alla Vergine: l'explicit del Canzoniere</h3>
+    <p>Il Canzoniere si chiude con la canzone CCCLXVI, una preghiera alla Vergine Maria. È l'unico componimento dell'intera raccolta in cui Laura non è presente nemmeno come ricordo o visione: al suo posto c'è Maria, madre di Dio, a cui Petrarca chiede di intercedere per la salvezza della sua anima. Questo congedo è carico di significato: dopo 365 componimenti dedicati a Laura, viva e morta, il poeta riconosce esplicitamente di aver vissuto sotto il dominio di una passione che lo ha allontanato da Dio.</p>
+    <div class="verse">
+      Vergine bella, che di sol vestita,<br>
+      coronata di stelle, al sommo Sole<br>
+      piacesti sì, che 'n te Sua luce ascose;<br>
+      amor mi spinse, et io non seppi come,<br>
+      a dimandar merzé con tanta fede.
+    </div>
+    <p style="margin-top:0.8rem;">Il poeta chiede perdono per aver sprecato la vita nell'amore per Laura («amor mi spinse») e invoca la misericordia di Maria. Ma il tono non è quello della conversione trionfante: è ancora esitante, ancora consapevole della propria fragilità. La pace che Petrarca cerca in questo explicit non è ancora raggiunta.</p>
+  </div>
+
+  <div class="card">
+    <h3>La pace come tema irrisolto</h3>
+    <p>La parola «pace» attraversa il Canzoniere come un'aspirazione sempre nominata e mai conquistata. Nel sonetto proemiale («Voi ch'ascoltate») il poeta guarda indietro con vergogna alla propria vita dominata dall'amore; nel sonetto CXXXIV («Pace non trovo») dichiara con forza brutale di non riuscire a trovare pace né in un senso né nell'altro; nella canzone finale chiede alla Vergine di condurlo alla pace dell'anima. Il percorso traccia un arco: dall'autoaccusa iniziale attraverso il riconoscimento del dissidio fino alla supplica finale.</p>
+    <p style="margin-top:0.8rem;">Ma questo arco non si chiude. La differenza con Dante è netta: la <em>Commedia</em> si conclude con la visione di Dio — «l'amor che move il sole e l'altre stelle» — che è la pace assoluta, il termine del viaggio. Il Canzoniere si conclude con una preghiera, cioè con un atto che guarda ancora al futuro, che non ha ancora ricevuto risposta. <strong>Il poeta prega per la pace, ma la pace non viene narrata</strong>. L'opera finisce nella domanda, non nella risposta.</p>
+  </div>
+
+  <div class="card">
+    <h3>La modernità di questa conclusione</h3>
+    <p>Questo finale aperto è uno degli aspetti che rendono il Canzoniere un'opera straordinariamente moderna. Petrarca non offre al lettore la consolazione di un percorso compiuto. Non c'è redenzione conclusiva, non c'è pace guadagnata, non c'è saggezza conquistata che scioglie il nodo. C'è soltanto la coscienza lucida di un'esistenza divisa, e la speranza — ancora incerta — che Dio voglia guardare con misericordia a chi non è riuscito a liberarsi da sé stesso.</p>
+    <p style="margin-top:0.8rem;">Come osserva Baldi-Giusso, questa incapacità di risoluzione non è debolezza ma verità psicologica. Petrarca è il primo poeta della letteratura italiana a ritrarre l'uomo nella sua contraddizione irriducibile, senza la garanzia di un sistema teologico che la risolva. In questo senso, la pace che il poeta non trova è anche la sua eredità più duratura: il segno di una modernità che i secoli successivi non hanno smesso di riconoscersi.</p>
+  </div>
+</div>
+
+<!-- DISSIDIO -->
+<div id="dissidio" class="section">
+  <h2 class="section-title">Il dissidio interiore</h2>
+  <div class="card">
+    <h3>L'uomo diviso</h3>
+    <p>Il tema del dissidio interiore è il cuore pulsante del Canzoniere. Petrarca è un uomo <strong>dilaniato tra opposte tendenze</strong>: l'amore terreno per Laura e la tensione verso Dio; il desiderio di gloria mondana e la consapevolezza della sua vanità; la passione dei sensi e la ragione che la condanna. Questo conflitto non trova risoluzione, ma si cristallizza in una serie infinita di variazioni liriche. Due sonetti lo illustrano in modo esemplare: il proemiale «Voi ch'ascoltate», che apre l'intera raccolta, e «Pace non trovo», il più famoso esempio di costruzione antitetica.</p>
+  </div>
+
+  <div class="card">
+    <h3>Sonetto I — «Voi ch'ascoltate»</h3>
+    <p style="font-size:0.85rem;color:var(--brown-light);margin-bottom:0.8rem;font-style:italic;">Schema metrico: ABBA ABBA — CDC DCD</p>
+    <div class="verse">
+      Voi ch'ascoltate in rime sparse il suono<br>
+      di quei sospiri ond'io nudriva 'l core<br>
+      in sul mio primo giovenile errore<br>
+      quand'era in parte altr'uom da quel ch'i' sono,<br><br>
+      del vario stile in ch'io piango et ragiono<br>
+      fra le vane speranze e 'l van dolore,<br>
+      ove sia chi per prova intenda amore,<br>
+      spero trovar pietà, nonché perdono.<br><br>
+      Ma ben veggio or sì come al popol tutto<br>
+      favola fui gran tempo, onde sovente<br>
+      di me medesmo meco mi vergogno;<br><br>
+      et del mio vaneggiar vergogna è 'l frutto,<br>
+      e 'l pentersi, e 'l conoscer chiaramente<br>
+      che quanto piace al mondo è breve sogno.
+    </div>
+    <p style="margin-top:1rem;font-size:0.93rem;line-height:1.75;">Il sonetto proemiale è una dichiarazione programmatica: Petrarca si rivolge al lettore presentando la propria storia d'amore come un <em>errore giovanile</em> ormai superato. Il tono è quello del <strong>pentimento retrospettivo</strong>: il poeta guarda il proprio passato con distanza critica, quasi che la scrittura fosse un atto di espiazione. I temi fondamentali sono già tutti presenti: la <em>dispersione</em> («rime sparse»), la <em>vergogna</em>, il <em>vaneggiare</em> e la consapevolezza finale che il piacere mondano è fugace come un sogno. La distanza tra il «me» passato e il «me» presente è il motore del dissidio.</p>
+  </div>
+
+  <div class="card">
+    <h3>Sonetto CXXXIV — «Pace non trovo»</h3>
+    <p style="font-size:0.85rem;color:var(--brown-light);margin-bottom:0.8rem;font-style:italic;">Schema metrico: ABBA ABBA — CDE DCE</p>
+    <div class="verse">
+      Pace non trovo, et non ò da far guerra;<br>
+      e temo, et spero; et ardo, et son un ghiaccio;<br>
+      et volo sopra 'l cielo, et giaccio in terra;<br>
+      et nulla stringo, et tutto 'l mondo abbraccio.<br><br>
+      Tal m'à in pregion, che non m'apre né serra,<br>
+      né per suo mi riten né scioglie il laccio;<br>
+      et non m'ancide Amore, et non mi sferra,<br>
+      né mi vuol vivo, né mi trahe d'impaccio.<br><br>
+      Veggio senza occhi, et non ò lingua et grido;<br>
+      et bramo di perir, et cheggio aita;<br>
+      et ò in odio me stesso, et amo altrui.<br><br>
+      Pascomi di dolor, piangendo rido;<br>
+      egualmente mi spiace morte et vita:<br>
+      in questo stato son, donna, per vui.
+    </div>
+    <p style="margin-top:1rem;font-size:0.93rem;line-height:1.75;">«Pace non trovo» è il testo manifesto del dissidio petrarchesco. L'intera struttura è costruita su una catena ininterrotta di <strong>ossimori e antitesi</strong> — ben quattordici in tutto — che non descrivono semplicemente uno stato d'animo ma ne mimano la struttura contraddittoria attraverso la forma stessa. Il poeta non è né libero né prigioniero, né vivo né morto, né amante né amato: è bloccato in una condizione di sospensione permanente. Il verso conclusivo («in questo stato son, donna, per vui») restituisce all'amata la responsabilità di questa condizione, con un tono che oscilla tra accusa e dedizione.</p>
+  </div>
+
+  <div class="card">
+    <h3>Il «Secretum» come specchio del dissidio</h3>
+    <p>Il dialogo in prosa latina <em>Secretum meum</em> (1347–53), che non fa parte del Canzoniere ma lo illumina, mette in scena la lotta tra <strong>Francesco</strong> (Petrarca) e <strong>Agostino</strong> (figura guida), che lo accusa di non saper distaccarsi dall'amore per Laura e dalla sete di gloria. Il testo è un'autoanalisi spietata che rivela la modernità psicologica del poeta: il dissidio non è risolto ma soltanto riconosciuto, e il riconoscimento non produce cambiamento.</p>
+  </div>
+
+  <div class="card">
+    <h3>Sonetto LXII — «Padre del ciel»</h3>
+    <p style="font-size:0.85rem;color:var(--brown-light);margin-bottom:0.8rem;font-style:italic;">Schema metrico: ABBA ABBA — CDE CDE</p>
+    <div class="verse">
+      Padre del ciel, dopo i perduti giorni,<br>
+      dopo le notti vaneggiando spese,<br>
+      con quel fero desio ch'al cor s'accese,<br>
+      mirando gli atti per mio mal sì adorni,<br><br>
+      piacciati omai con la Tua luce ch'io mi torni<br>
+      ad altra vita et a più belle imprese,<br>
+      sì ch'avendo le reti indarno tese,<br>
+      il mio duro adversario se ne scorni.<br><br>
+      Or volge, Signor mio, l'undecimo anno<br>
+      ch'i' fui sommesso al dispietato giogo<br>
+      che sopra i più soggetti è più feroce.<br><br>
+      Miserere del mio non degno affanno;<br>
+      reduci i pensier' vaghi al buon luogo;<br>
+      ramenta lor come oggi fusti in croce.
+    </div>
+    <p style="margin-top:1rem;font-size:0.93rem;line-height:1.75;">Questo sonetto è una preghiera al Padre celeste che riassume il dissidio in forma di supplica. Petrarca riconosce di aver sprecato anni («perduti giorni», «notti vaneggiando spese») nell'amore per Laura («fero desio»), e chiede a Dio di liberarlo da questo «dispietato giogo». Il tono è quello della confessione: il poeta sa che l'amore terreno lo allontana dalla salvezza, ma da solo non riesce a distaccarsene. Significativo il verso finale — «ramenta lor come oggi fusti in croce» — che colloca la preghiera nel giorno della Passione di Cristo: lo stesso giorno in cui Petrarca vide Laura per la prima volta, il 6 aprile. Il cerchio si chiude: l'inizio dell'amore e la richiesta di liberazione da esso coincidono nella stessa data sacra.</p>
+  </div>
+</div>
+
+<!-- TEMPO -->
+<div id="tempo" class="section">
+  <h2 class="section-title">La fuga del tempo</h2>
+  <div class="card">
+    <h3>Il tempo e la caducità</h3>
+    <p>La coscienza del <strong>trascorrere inesorabile del tempo</strong> è uno dei motivi dominanti del Canzoniere. Petrarca percepisce con acutezza la caducità della bellezza, della giovinezza, della vita stessa. Il passare del tempo non porta serenità ma accentua il rimpianto e la malinconia. A differenza del tema medievale del <em>tempus fugit</em> con valenza escatologica, in Petrarca il tempo fuggente assume un sapore <strong>psicologico e sentimentale</strong>: la memoria richiama il passato bello e perduto, il futuro è incerto e minaccioso, e la lirica è lo spazio in cui il poeta cerca di fissare ciò che il tempo dissolve.</p>
+  </div>
+  <div class="card">
+    <h3>«Erano i capei d'oro» — il tempo e la bellezza perduta</h3>
+    <div class="verse">
+      Erano i capei d'oro a l'aura sparsi<br>
+      che 'n mille dolci nodi gli avolgea,<br>
+      e 'l vago lume oltra misura ardea<br>
+      di quei begli occhi, ch'or ne son sì scarsi…
+    </div>
+    <p>Il sonetto evoca la bellezza di Laura nel suo pieno fiorire, ormai perduta. Il contrasto tra il passato splendente («erano») e il presente impoverito («ch'or ne son sì scarsi») è la formula lirica con cui Petrarca esprime la devastazione del tempo sulla bellezza. La memoria conserva l'immagine che la realtà ha cancellato.</p>
+  </div>
+  <div class="card">
+    <h3>«La vita fugge» — la coscienza del tempo che scorre</h3>
+    <div class="verse">
+      La vita fugge, et non s'arresta una hora,<br>
+      et la morte vien dietro a gran giornate,<br>
+      et le cose presenti et le passate<br>
+      mi dànno guerra, et le future ancora…
+    </div>
+    <p>Questo sonetto è una delle meditazioni più dirette sul <em>tempus fugit</em>: la vita scorre senza sosta, la morte incalza, e il poeta si trova assediato su tutti i fronti — dal passato dei rimpianti, dal presente dell'angoscia, dal futuro dell'incertezza. Non c'è riparo: nemmeno la ragione né la fede riescono a offrire pace duratura.</p>
+  </div>
+</div>
+
+<!-- CLASSICI -->
+<div id="classici" class="section">
+  <h2 class="section-title">Il rapporto con gli autori classici</h2>
+  <div class="card">
+    <h3>Petrarca e l'Umanesimo</h3>
+    <p>Petrarca è considerato il <strong>primo umanista</strong>: il suo rapporto con gli autori latini è profondamente diverso da quello medievale. Egli non li usa come semplici autorità, ma li legge con spirito critico e filologico, li studia come modelli di stile e di vita, e intrattiene con loro una vera e propria «amicizia spirituale» (celebre è l'<em>Epistola ai posteri</em> e le lettere latine agli antichi).</p>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Virgilio</h3>
+      <p>Il modello epico e bucolico per eccellenza. Petrarca possedeva un codice di Virgilio annotato di suo pugno. L'immagine pastorale e la perfezione stilistica virgiliana si riflettono nell'ideale di forma elaborata e nella cura della lingua.</p>
+    </div>
+    <div class="card">
+      <h3>Orazio</h3>
+      <p>Modello di equilibrio, di saggezza morale e di raffinatezza espressiva. Il «carpe diem» oraziano entra in dialogo con la sensibilità petrarchesca verso la caducità del tempo, sebbene in chiave più malinconica.</p>
+    </div>
+    <div class="card">
+      <h3>Ovidio</h3>
+      <p>Fonte inesauribile di miti e figure amorose. Le <em>Metamorfosi</em> offrono a Petrarca molte immagini per descrivere la trasformazione interiore del poeta innamorato (la metamorfosi di Dafne in alloro è centrale).</p>
+    </div>
+    <div class="card">
+      <h3>Cicerone e Seneca</h3>
+      <p>Modelli di prosa latina, ma anche guide morali. Cicerone in particolare è per Petrarca il simbolo dell'eloquenza, della vita attiva e della ricerca della verità. Seneca fornisce il modello della meditazione interiore.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Il mito di Dafne e Apollo</h3>
+    <p>Il mito ovidiano di <strong>Apollo e Dafne</strong> percorre l'intero Canzoniere come un <em>leitmotiv</em>: Laura-alloro (lauro) è sia la donna amata sia la corona poetica. Il poeta, come Apollo, insegue un amore impossibile che si trasforma in gloria artistica.</p>
+    <div class="verse">
+      Apollo, s'anchor vive il bel desio<br>
+      che t'infiammava a le tessaliche onde,<br>
+      et se non ài l'amate chiome bionde<br>
+      volgendo gli anni già poste in oblio…
+      
+    </div>
+  </div>
+</div>
+
+<!-- PAESAGGIO -->
+<div id="paesaggio" class="section">
+  <h2 class="section-title">Il paesaggio come stato d'animo</h2>
+  <div class="card">
+    <h3>La natura come specchio interiore</h3>
+    <p>Petrarca inaugura nella letteratura italiana la concezione del <strong>paesaggio come proiezione dell'io</strong>. La natura non è sfondo neutro né allegoria morale (come nel Medioevo), ma riflette gli stati d'animo del poeta: la solitudine dei monti corrisponde all'isolamento interiore, le acque chiare evocano la purezza di Laura, le stagioni scandiscono il ritmo della passione.</p>
+  </div>
+  <div class="card">
+    <h3>«Solo et pensoso» — il paesaggio come solitudine interiore</h3>
+    <div class="verse">
+      Solo et pensoso i più deserti campi<br>
+      vo mesurando a passi tardi et lenti,<br>
+      et gli occhi porto per fuggire intenti<br>
+      ove vestigio human l'arena stampi.
+    </div>
+    <p>Questo sonetto è il manifesto del paesaggio-stato d'animo: il poeta cammina lentamente in luoghi deserti, fuggendo ogni presenza umana. I campi deserti, il passo lento, gli occhi intenti a evitare ogni traccia umana non sono descrizione di un luogo reale, ma proiezione visibile di un'interiorità solitaria, divorata dall'amore e dalla malinconia. La natura obbedisce al sentimento.</p>
+  </div>
+  <div class="card">
+    <h3>«Chiare, fresche et dolci acque»</h3>
+    <div class="verse">
+      Chiare, fresche et dolci acque,<br>
+      ove le belle membra<br>
+      pose colei che sola a me par donna;<br>
+      gentil ramo ove piacque<br>
+      (con sospir mi rimembra)<br>
+      a lei di fare al bel fiancho colonna…
+    </div>
+    <p>La canzone «Chiare, fresche et dolci acque» è il vertice del paesaggio-stato d'animo: il Sorga, fiume vicino ad Avignone, è il luogo reale ma soprattutto il luogo interiore dove la memoria di Laura è più viva. Acqua, ramo, erba e fiori non sono descrizione ma proiezione del dolore e della gioia.</p>
+  </div>
+  <div class="card">
+    <h3>Le stagioni dell'amore</h3>
+    <p>Il ciclo delle stagioni percorre il Canzoniere come metafora della vita amorosa: la <strong>primavera</strong> richiama l'innamoramento e la giovinezza; <strong>l'autunno</strong> evoca la maturità e la perdita; <strong>l'inverno</strong> corrisponde alla solitudine dopo la morte di Laura. Questa corrispondenza tra natura e interiorità prefigura il <em>paesaggio romantico</em> dei secoli successivi.</p>
+  </div>
+  <div class="card">
+    <h3>Il Monte Ventoso</h3>
+    <p>Non nel Canzoniere ma nell'<em>Epistola Familiare</em> IV,1, Petrarca descrive la scalata al <strong>Monte Ventoso</strong> (1336): al vertice apre per caso le <em>Confessioni</em> di Agostino e si vergogna di cercare fuori di sé ciò che è dentro. Questo testo è fondamentale per capire il paesaggio petrarchesco come simbolo del viaggio interiore.</p>
+  </div>
+</div>
+
+<!-- LINGUA -->
+<div id="lingua" class="section">
+  <h2 class="section-title">Il monolinguismo e il confronto con Dante</h2>
+
+  <div class="card">
+    <h3>La distinzione di Contini</h3>
+    <p>Il critico <strong>Gianfranco Contini</strong> ha definito con due termini precisi la differenza di fondo tra la lingua di Dante e quella di Petrarca: <em>plurilinguismo</em> per Dante, <em>monolinguismo</em> per Petrarca. Non si tratta di un giudizio di qualità, ma di una descrizione di metodo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Confronto</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:0.88rem;line-height:1.65;">
+      <thead>
+        <tr style="background:var(--brown-dark);color:var(--parchment);">
+          <th style="padding:0.6rem 0.9rem;text-align:left;font-family:'Playfair Display',serif;font-weight:600;width:50%;">Petrarca — Monolinguismo</th>
+          <th style="padding:0.6rem 0.9rem;text-align:left;font-family:'Playfair Display',serif;font-weight:600;width:50%;">Dante — Plurilinguismo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#fff;">
+          <td style="padding:0.7rem 0.9rem;border-bottom:1px solid #e8dcc0;">Sceglie un <strong>unico registro linguistico</strong>: medio-elevato, raffinato, uniforme dall'inizio alla fine del Canzoniere.</td>
+          <td style="padding:0.7rem 0.9rem;border-bottom:1px solid #e8dcc0;">Accoglie <strong>tutti i registri</strong> della lingua: dal sublime teologico del Paradiso al volgare comico dell'Inferno.</td>
+        </tr>
+        <tr style="background:var(--cream);">
+          <td style="padding:0.7rem 0.9rem;border-bottom:1px solid #e8dcc0;">Non compare mai una parola bassa, dialettale, comica o tecnica. Ogni termine è scelto per <strong>eleganza fonica e tono nobile</strong>.</td>
+          <td style="padding:0.7rem 0.9rem;border-bottom:1px solid #e8dcc0;">Convivono latinismi filosofici e tecnicismi teologici accanto a voci dialettali e termini popolari. <strong>La varietà è un valore</strong>.</td>
+        </tr>
+        <tr style="background:#fff;">
+          <td style="padding:0.7rem 0.9rem;border-bottom:1px solid #e8dcc0;">La scelta del registro unico risponde a un obiettivo di <strong>armonia e musicalità</strong>: il Canzoniere suona sempre nello stesso tono.</td>
+          <td style="padding:0.7rem 0.9rem;border-bottom:1px solid #e8dcc0;">La varietà linguistica risponde a un obiettivo di <strong>rappresentazione totale della realtà</strong>: ogni zona del reale ha il suo registro.</td>
+        </tr>
+        <tr style="background:var(--cream);">
+          <td style="padding:0.7rem 0.9rem;border-bottom:1px solid #e8dcc0;">Il lessico privilegia latinismi <strong>scelti per la resa fonica</strong>, non per il peso concettuale. La parola suona prima ancora di significare.</td>
+          <td style="padding:0.7rem 0.9rem;border-bottom:1px solid #e8dcc0;">I latinismi sono spesso <strong>tecnici e filosofici</strong> (teologia, cosmologia, etica): la parola è scelta per la precisione concettuale.</td>
+        </tr>
+        <tr style="background:#fff;">
+          <td style="padding:0.7rem 0.9rem;">Pietro Bembo nelle <em>Prose della volgar lingua</em> (1525) indica Petrarca come <strong>unico modello</strong> per la lirica italiana: la sua lingua è atemporale e dunque normativa.</td>
+          <td style="padding:0.7rem 0.9rem;">Bembo <strong>esclude Dante</strong> come modello linguistico, giudicando il plurilinguismo della <em>Commedia</em> troppo irregolare per diventare norma.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- FIGURE -->
+<div id="figure" class="section">
+  <h2 class="section-title">Le figure retoriche dominanti</h2>
+
+  <div class="card">
+    <h3>Ossimoro</h3>
+    <p>L'ossimoro accosta in un'unica espressione due termini di significato opposto, creando un cortocircuito semantico. È la figura più caratteristica di Petrarca: esprime la coesistenza di stati contrari nell'animo del poeta, impossibili da separare e impossibili da tenere insieme.</p>
+    <div class="verse">
+      et ardo, et son un ghiaccio;<br>
+      et volo sopra 'l cielo, et giaccio in terra
+    </div>
+    <p style="margin-top:0.6rem;font-size:0.88rem;color:var(--brown-light);font-style:italic;">Sonetto CXXXIV, «Pace non trovo» — ardere e essere ghiaccio allo stesso tempo: l'ossimoro non descrive due momenti alternati ma uno stato simultaneo e contraddittorio.</p>
+  </div>
+
+  <div class="card">
+    <h3>Antitesi</h3>
+    <p>L'antitesi contrappone due concetti, immagini o termini in posizione simmetrica all'interno del verso o della frase. A differenza dell'ossimoro, i due termini restano distinti e si fronteggiano; la tensione nasce dalla loro opposizione strutturale. In Petrarca l'antitesi è la forma sintattica del dissidio: la sua mente pensa per contrari.</p>
+    <div class="verse">
+      Pace non trovo, et non ò da far guerra
+    </div>
+    <p style="margin-top:0.6rem;font-size:0.88rem;color:var(--brown-light);font-style:italic;">Sonetto CXXXIV, «Pace non trovo» — pace e guerra sono i due poli opposti di un'esistenza che non riesce a collocarsi in nessuno dei due.</p>
+  </div>
+
+  <div class="card">
+    <h3>Allitterazione</h3>
+    <p>L'allitterazione è la ripetizione dello stesso suono (consonante o vocale) all'inizio di parole vicine o in posizione ravvicinata all'interno del verso. Petrarca usa l'allitterazione non come ornamento ma come strumento musicale: il suono ripetuto crea un effetto fonico che potenzia il significato delle parole.</p>
+    <div class="verse">
+      Chiare, fresche et dolci acque
+    </div>
+    <p style="margin-top:0.6rem;font-size:0.88rem;color:var(--brown-light);font-style:italic;">Canzone CXXVI — le vocali aperte <em>a</em> ed <em>e</em> che si ripetono in «chiare», «fresche», «dolci», «acque» imitano foneticamente il suono dell'acqua corrente. Il verso suona prima ancora di significare.</p>
+  </div>
+
+  <div class="card">
+    <h3>Anafora</h3>
+    <p>L'anafora è la ripetizione di una stessa parola o di un gruppo di parole all'inizio di versi o proposizioni consecutive. Crea un ritmo ossessivo e incalzante, che in Petrarca mima la natura ripetitiva del pensiero amoroso: la mente torna sempre allo stesso punto, incapace di uscire dal circolo del desiderio e del tormento.</p>
+    <div class="verse">
+      et temo, et spero; et ardo, et son un ghiaccio;<br>
+      et volo sopra 'l cielo, et giaccio in terra;<br>
+      et nulla stringo, et tutto 'l mondo abbraccio.
+    </div>
+    <p style="margin-top:0.6rem;font-size:0.88rem;color:var(--brown-light);font-style:italic;">Sonetto CXXXIV — la congiunzione <em>et</em> ripetuta all'inizio di ogni coppia di proposizioni crea un effetto di accumulo inesorabile: la lista dei contrari non finisce mai.</p>
+  </div>
+
+  <div class="card">
+    <h3>Iperbato</h3>
+    <p>L'iperbato è un'inversione dell'ordine sintattico normale: il poeta separa elementi che grammaticalmente dovrebbero stare vicini, inserendo tra essi altre parole. In Petrarca questa dislocazione non è capriccio formale: il ritardo con cui arriva la parola attesa mima l'attesa e il desiderio insoddisfatto che percorrono tutta la raccolta.</p>
+    <div class="verse">
+      Solo et pensoso i più deserti campi<br>
+      vo mesurando a passi tardi et lenti
+    </div>
+    <p style="margin-top:0.6rem;font-size:0.88rem;color:var(--brown-light);font-style:italic;">Sonetto XXXV — il complemento «i più deserti campi» è anticipato rispetto al verbo «vo mesurando», creando una sospensione che rende palpabile la lentezza del passo del poeta.</p>
+  </div>
+
+  <div class="card">
+    <h3>Polisindeto</h3>
+    <p>Il polisindeto è l'uso insistito e ripetuto di congiunzioni coordinanti (soprattutto <em>et</em>) per collegare elementi di una lista. L'effetto è opposto all'asindeto (omissione delle congiunzioni): i termini sembrano accumularsi senza fine, come se la realtà descritta non avesse mai un limite. In Petrarca il polisindeto serve a rendere l'infinità del dissidio: i contrari si moltiplicano e non si esauriscono mai.</p>
+    <div class="verse">
+      et del mio vaneggiar vergogna è 'l frutto,<br>
+      e 'l pentersi, e 'l conoscer chiaramente<br>
+      che quanto piace al mondo è breve sogno.
+    </div>
+    <p style="margin-top:0.6rem;font-size:0.88rem;color:var(--brown-light);font-style:italic;">Sonetto I, «Voi ch'ascoltate» — i tre elementi («vergogna», «pentersi», «conoscer») sono collegati da <em>e</em> ripetuto, come se la presa di coscienza del poeta avvenisse per gradi successivi, ognuno più pesante del precedente.</p>
+  </div>
+
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <h2 class="section-title">Quiz — 30 domande</h2>
+  <div class="quiz-wrap" id="quizContainer">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Materiale didattico sul Canzoniere di Francesco Petrarca &mdash; Terza Liceo Scienze Umane
+</footer>
+
+<script>
+// NAV
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// QUIZ DATA
+const questions = [
+  {
+    q: "Qual è il titolo latino ufficiale del Canzoniere?",
+    opts: ["Carmen Amoris", "Rerum vulgarium fragmenta", "De Laude Laurae", "Rime sparse"],
+    ans: 1,
+    exp: "Il titolo scelto da Petrarca è «Rerum vulgarium fragmenta» (Frammenti di cose in volgare). Il termine «Canzoniere» è di uso moderno."
+  },
+  {
+    q: "Quanti componimenti conta il Canzoniere e a cosa allude quel numero?",
+    opts: ["265, ai giorni dell'anno comune", "300, alle rime di Laura", "366, ai giorni dell'anno bisestile", "400, agli anni di vita del poeta"],
+    ans: 2,
+    exp: "Il Canzoniere conta 366 componimenti, numero che richiama i giorni dell'anno bisestile, suggerendo un'idea di totalità ciclica dell'esperienza amorosa."
+  },
+  {
+    q: "Come si chiama il manoscritto autografo più importante del Canzoniere?",
+    opts: ["Codice Laurenziano", "Codice Vaticano Latino 3195", "Codice Marciano", "Codice Ambrosiano"],
+    ans: 1,
+    exp: "Il manoscritto autografo fondamentale è il Codice Vaticano Latino 3195, conservato alla Biblioteca Apostolica Vaticana, scritto in parte di pugno del poeta."
+  },
+  {
+    q: "In quante parti si divide il Canzoniere?",
+    opts: ["Una sola", "Due: in vita e in morte di Laura", "Tre: giovinezza, maturità, vecchiaia", "Quattro, come le stagioni"],
+    ans: 1,
+    exp: "Il Canzoniere si divide in due parti: «In vita di Madonna Laura» (rime 1–263) e «In morte di Madonna Laura» (rime 264–366), separate dalla morte di Laura nel 1348."
+  },
+  {
+    q: "In quale anno e luogo Petrarca incontrò Laura per la prima volta?",
+    opts: ["1327, Avignone", "1330, Firenze", "1320, Roma", "1327, Vaucluse"],
+    ans: 0,
+    exp: "Petrarca afferma di aver incontrato Laura il 6 aprile 1327 ad Avignone, nella chiesa di Santa Chiara, un Venerdì Santo."
+  },
+  {
+    q: "Con quale parola Petrarca definisce nel sonetto proemiale il suo amore giovanile?",
+    opts: ["Felicità", "Gloria", "Errore", "Incanto"],
+    ans: 2,
+    exp: "Nel sonetto I Petrarca scrive «in sul mio primo giovenile errore»: l'amore è visto retrospettivamente come deviazione dalla retta via, con tono di pentimento cristiano."
+  },
+  {
+    q: "Qual è la sentenza finale del sonetto «Voi ch'ascoltate»?",
+    opts: ["«ove vestigio human l'arena stampi»", "«in questo stato son, donna, per vui»", "«che quanto piace al mondo è breve sogno»", "«et tutto 'l mondo abbraccio»"],
+    ans: 2,
+    exp: "L'ultimo verso del sonetto I recita «che quanto piace al mondo è breve sogno»: una sentenza morale che inquadra l'intera raccolta sotto il segno del pentimento e della caducità."
+  },
+  {
+    q: "Cosa caratterizza l'amore di Petrarca per Laura rispetto all'amore cortese tradizionale?",
+    opts: ["Eleva il poeta verso la perfezione morale", "Non si realizza mai e non eleva: ostacola, divide, tormenta", "Viene corrisposto pienamente", "Porta il poeta alla conversione religiosa"],
+    ans: 1,
+    exp: "A differenza dell'amore cortese, in Petrarca l'amore per Laura non eleva: è causa di dispersione interiore, tormento, incapacità di agire e di distaccarsi."
+  },
+  {
+    q: "Quale funzione ha Beatrice nella Commedia di Dante?",
+    opts: ["È solo un ricordo nostalgico del poeta", "Guida Dante verso il Paradiso e rappresenta la Grazia divina", "Appare solo in sogno come consolazione", "È un simbolo della gloria poetica come il lauro"],
+    ans: 1,
+    exp: "Beatrice guida Dante verso il Paradiso e rappresenta la Grazia divina e la Teologia. La sua funzione è escatologica: conduce l'anima alla salvezza."
+  },
+  {
+    q: "Come appare Laura nella seconda parte del Canzoniere, dopo la sua morte?",
+    opts: ["Scompare del tutto dalla raccolta", "Come presenza reale nel Paradiso", "In sogno e in visione rarefatta, consola il poeta ma non lo guida a Dio", "Si trasforma in una figura teologica come Beatrice"],
+    ans: 2,
+    exp: "Dopo la morte del 1348, Laura appare a Petrarca in sogno e in visione. Consola il poeta ma non lo guida verso Dio: il dissidio resta irrisolto. Laura è più terrena di Beatrice."
+  },
+  {
+    q: "Qual è la differenza tra la fisicità di Beatrice e quella di Laura?",
+    opts: ["Beatrice è descritta fisicamente; Laura è incorporea", "Entrambe sono descritte con attenzione al corpo", "Beatrice è incorporea e luminosa; Laura è descritta fisicamente — è più terrena di Beatrice", "Non vi è differenza: entrambe sono figure simboliche"],
+    ans: 2,
+    exp: "Beatrice ha una presenza luminosa e incorporea, mai descritta nel dettaglio fisico. Laura ha capelli, occhi, mani, voce, passo: il poeta la descrive in decine di componimenti. Laura è più terrena di Beatrice."
+  },
+  {
+    q: "Con quale componimento si chiude il Canzoniere?",
+    opts: ["Il sonetto «Pace non trovo»", "Il sonetto «Solo et pensoso»", "La canzone alla Vergine Maria (CCCLXVI)", "Il sonetto «Padre del ciel»"],
+    ans: 2,
+    exp: "Il Canzoniere si chiude con la canzone CCCLXVI, una preghiera alla Vergine Maria: l'unico componimento senza Laura, in cui Petrarca chiede a Maria di intercedere per la salvezza della sua anima."
+  },
+  {
+    q: "Cosa rivela il fatto che il Canzoniere si chiuda con una preghiera alla Vergine?",
+    opts: ["Che il poeta ha trovato la pace", "Che il dissidio non è risolto: il poeta prega per la pace ma la pace non viene narrata", "Che Laura è diventata uguale a Beatrice", "Che Petrarca si è convertito definitivamente"],
+    ans: 1,
+    exp: "Il finale aperto — una preghiera, non una conquista — significa che il dissidio resta irrisolto. Il poeta prega per la pace, ma la pace non viene narrata. L'opera finisce nella domanda, non nella risposta."
+  },
+  {
+    q: "Qual è il tema del sonetto «Padre del ciel»?",
+    opts: ["L'elogio della bellezza di Laura", "La preghiera a Dio per essere liberato dal giogo dell'amore e ritrovare la via della salvezza", "Il ricordo dell'incontro con Laura ad Avignone", "La celebrazione della gloria poetica"],
+    ans: 1,
+    exp: "Nel sonetto LXII Petrarca riconosce di aver sprecato anni («perduti giorni», «notti vaneggiando spese») nell'amore per Laura e chiede a Dio di liberarlo da quel «dispietato giogo». Il verso finale cade nel giorno della Passione di Cristo — lo stesso giorno dell'innamoramento per Laura."
+  },
+  {
+    q: "Quanti ossimori e antitesi contiene il sonetto «Pace non trovo»?",
+    opts: ["Quattro", "Sette", "Quattordici", "Venti"],
+    ans: 2,
+    exp: "Il sonetto CXXXIV è costruito su una catena di circa quattordici ossimori e antitesi che mimano strutturalmente la contraddizione interiore del poeta. La forma retorica mima il dissidio."
+  },
+  {
+    q: "Con quali parole si chiude il sonetto «Pace non trovo»?",
+    opts: ["«et tutto 'l mondo abbraccio»", "«in questo stato son, donna, per vui»", "«che quanto piace al mondo è breve sogno»", "«ove vestigio human l'arena stampi»"],
+    ans: 1,
+    exp: "Il verso conclusivo è «in questo stato son, donna, per vui»: il poeta attribuisce all'amata la responsabilità della sua condizione di sospensione permanente tra contrari."
+  },
+  {
+    q: "Qual è la definizione di ossimoro e quale esempio ne dà Petrarca?",
+    opts: ["Ripetizione di suoni: «chiare, fresche et dolci acque»", "Inversione sintattica: «i più deserti campi vo mesurando»", "Accostamento di termini opposti in un'unica espressione: «et ardo, et son un ghiaccio»", "Ripetizione della stessa parola a inizio verso: «et temo, et spero»"],
+    ans: 2,
+    exp: "L'ossimoro accosta in un'unica espressione termini di significato opposto. In Petrarca l'esempio più celebre è «et ardo, et son un ghiaccio» (Sonetto CXXXIV): ardere e essere ghiaccio allo stesso tempo, uno stato simultaneo e contraddittorio."
+  },
+  {
+    q: "Qual è la differenza tra ossimoro e antitesi?",
+    opts: ["Non vi è differenza: sono la stessa figura", "L'ossimoro fonde i contrari in un'unica espressione; l'antitesi li contrappone in posizione simmetrica", "L'antitesi riguarda i suoni; l'ossimoro riguarda i significati", "L'ossimoro è tipico di Dante; l'antitesi è tipica di Petrarca"],
+    ans: 1,
+    exp: "L'ossimoro fonde i contrari («ardo et son un ghiaccio»); l'antitesi li contrappone in posizione simmetrica («Pace non trovo, et non ò da far guerra»). In entrambi i casi Petrarca usa la forma retorica per esprimere il dissidio."
+  },
+  {
+    q: "Cosa è l'anafora e quale effetto produce nel sonetto «Pace non trovo»?",
+    opts: ["Un'inversione sintattica che crea attesa", "La ripetizione di una congiunzione a fine verso che crea chiusura", "La ripetizione di «et» a inizio di ogni coppia di proposizioni, che crea un accumulo ossessivo di contrari", "L'accostamento di suoni simili per effetto musicale"],
+    ans: 2,
+    exp: "L'anafora è la ripetizione di una parola o gruppo di parole a inizio verso o proposizione. In «Pace non trovo» la congiunzione «et» si ripete ossessivamente: «et temo, et spero; et ardo, et son un ghiaccio». L'effetto è di accumulo inesorabile, la lista dei contrari non finisce mai."
+  },
+  {
+    q: "Quale effetto crea l'allitterazione in «Chiare, fresche et dolci acque»?",
+    opts: ["Crea un contrasto tra i termini opposti della frase", "La ripetizione delle vocali aperte a ed e imita foneticamente il suono dell'acqua corrente", "Mette in evidenza la separazione tra passato e presente", "Ripete la stessa parola a inizio verso per creare ossessività"],
+    ans: 1,
+    exp: "L'allitterazione in «Chiare, fresche et dolci acque» si basa sulla ripetizione delle vocali aperte a ed e. L'effetto è fonico prima che semantico: il verso imita il suono dell'acqua corrente. In Petrarca la lingua è sempre anche musica."
+  },
+  {
+    q: "Cos'è l'iperbato e come lo usa Petrarca in «Solo et pensoso»?",
+    opts: ["La ripetizione di una parola a inizio verso", "Un'inversione dell'ordine sintattico: «i più deserti campi» è anticipato rispetto al verbo «vo mesurando», creando sospensione", "L'accostamento di termini opposti nella stessa espressione", "La ripetizione dello stesso suono consonantico"],
+    ans: 1,
+    exp: "L'iperbato è un'inversione dell'ordine sintattico normale. In «Solo et pensoso i più deserti campi / vo mesurando» il complemento precede il verbo, creando un ritardo che rende palpabile la lentezza del passo del poeta. La forma sintattica mima il contenuto."
+  },
+  {
+    q: "Cos'è il polisindeto e quale effetto produce nel finale del sonetto «Voi ch'ascoltate»?",
+    opts: ["L'omissione delle congiunzioni per creare rapidità", "La ripetizione insistita di congiunzioni («e 'l pentersi, e 'l conoscer») che accumula elementi come gradi successivi di presa di coscienza", "L'inversione dell'ordine delle parole nella frase", "L'accostamento di suoni uguali a inizio di parole vicine"],
+    ans: 1,
+    exp: "Il polisindeto è l'uso ripetuto di congiunzioni coordinanti. Nel finale di «Voi ch'ascoltate» — «vergogna è 'l frutto, / e 'l pentersi, e 'l conoscer chiaramente» — la «e» ripetuta accumula i tre elementi come gradi successivi di presa di coscienza, ognuno più pesante del precedente."
+  },
+  {
+    q: "Qual è il contrasto temporale centrale nel sonetto «Erano i capei d'oro»?",
+    opts: ["Tra amore e odio per Laura", "Tra il passato splendente di Laura e il presente impoverito dalla sua morte", "Tra la vita in città e quella in campagna", "Tra gloria poetica e amore terreno"],
+    ans: 1,
+    exp: "Il sonetto contrappone il passato in cui Laura era bella e viva («erano») al presente in cui quella bellezza è perduta («ch'or ne son sì scarsi»): il tempo ha distrutto ciò che la memoria conserva."
+  },
+  {
+    q: "Nel sonetto «La vita fugge», da quante dimensioni temporali si sente assediato il poeta?",
+    opts: ["Solo dal presente", "Dal passato e dal futuro", "Da passato, presente e futuro insieme", "Solo dalla morte futura"],
+    ans: 2,
+    exp: "Il sonetto recita: «le cose presenti et le passate / mi dànno guerra, et le future ancora». Il poeta è assediato da tutte e tre le dimensioni del tempo contemporaneamente."
+  },
+  {
+    q: "Quale critico ha coniato la distinzione «plurilinguismo» di Dante / «monolinguismo» di Petrarca?",
+    opts: ["Francesco De Sanctis", "Benedetto Croce", "Gianfranco Contini", "Marco Santagata"],
+    ans: 2,
+    exp: "La distinzione monolinguismo/plurilinguismo è di Gianfranco Contini, critico letterario del Novecento. Non è un giudizio di valore ma una descrizione di metodo linguistico."
+  },
+  {
+    q: "Cosa significa «monolinguismo» in riferimento al Canzoniere?",
+    opts: ["L'uso di un solo dialetto regionale", "La scelta di un unico registro linguistico medio-elevato, senza mai parole basse, dialettali o tecniche", "La rinuncia alla poesia latina", "La preferenza per il dialetto toscano popolare"],
+    ans: 1,
+    exp: "Il monolinguismo petrarchesco consiste nella scelta di un unico registro: medio-elevato, raffinato, senza mai parole basse o dialettali. Al contrario, Dante nel plurilinguismo accoglie tutti i livelli della lingua, dal sublime al volgare."
+  },
+  {
+    q: "Cosa rappresenta il «Secretum meum» rispetto al dissidio interiore?",
+    opts: ["Risolve il dissidio con la conversione finale", "È un dialogo in cui Petrarca riconosce il dissidio ma non lo supera", "È un trattato sull'amore cortese", "Non ha rapporto con il dissidio"],
+    ans: 1,
+    exp: "Il Secretum meum (1347–53) è un dialogo in prosa latina tra Petrarca e sant'Agostino: il dissidio è riconosciuto lucidamente, ma il riconoscimento non produce cambiamento. Il poeta sa di sbagliare ma non cambia."
+  },
+  {
+    q: "Cosa significa «fragmenta» nel titolo del Canzoniere?",
+    opts: ["Frammenti, con allusione alla dispersione dell'io lirico", "Racconti brevi in volgare", "Canti di vittoria", "Preghiere sacre"],
+    ans: 0,
+    exp: "«Fragmenta» significa «frammenti» e allude alla dispersione interiore del poeta, incapace di raccogliersi in un'unità armonica. È una scelta consapevole che riflette la struttura frammentata dell'io petrarchesco."
+  },
+  {
+    q: "In quale opera Pietro Bembo codificò Petrarca come modello della poesia italiana?",
+    opts: ["Il Cortegiano", "Prose della volgar lingua", "De imitatione", "Asolani"],
+    ans: 1,
+    exp: "Nelle «Prose della volgar lingua» (1525), Pietro Bembo teorizzò Petrarca come unico modello per la lirica in volgare italiano, escludendo il plurilinguismo dantesco come troppo irregolare."
+  },
+  {
+    q: "A quale mito classico è associato il nome «Laura» nel Canzoniere?",
+    opts: ["Venere e Adone", "Apollo e Dafne", "Orfeo ed Euridice", "Narciso ed Eco"],
+    ans: 1,
+    exp: "Il nome Laura richiama il lauro (alloro), pianta sacra ad Apollo. Il mito di Dafne trasformata in alloro — tratto dalle Metamorfosi di Ovidio — percorre tutto il Canzoniere: Laura è sia la donna amata sia il simbolo della corona poetica."
+  }
+];
+
+let current = 0;
+let answered = false;
+let score = 0;
+let results = [];
+
+function buildQuiz() {
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const container = document.getElementById('quizContainer');
+  if (current >= questions.length) {
+    showScore();
+    return;
+  }
+  const q = questions[current];
+  const pct = ((current) / questions.length * 100).toFixed(0);
+
+  container.innerHTML = `
+    <div class="quiz-progress">Domanda ${current+1} di ${questions.length}</div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-q">${current+1}. ${q.q}</div>
+    <ul class="quiz-options">
+      ${q.opts.map((o,i) => `<li><button onclick="selectAnswer(${i})" id="opt${i}">${o}</button></li>`).join('')}
+    </ul>
+    <div class="quiz-feedback" id="feedback"></div>
+    <div class="quiz-nav">
+      <button class="btn" onclick="prevQuestion()" ${current===0?'disabled':''}>&#8592; Indietro</button>
+      <button class="btn btn-gold" id="nextBtn" onclick="nextQuestion()" style="display:none">Avanti &#8594;</button>
+    </div>
+  `;
+  answered = false;
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const fb = document.getElementById('feedback');
+  const buttons = document.querySelectorAll('.quiz-options button');
+  buttons.forEach(b => b.disabled = true);
+
+  if (idx === q.ans) {
+    buttons[idx].classList.add('correct');
+    fb.className = 'quiz-feedback show correct';
+    fb.innerHTML = '<strong>Corretto!</strong> ' + q.exp;
+    score++;
+  } else {
+    buttons[idx].classList.add('wrong');
+    buttons[q.ans].classList.add('correct');
+    fb.className = 'quiz-feedback show wrong';
+    fb.innerHTML = '<strong>Risposta errata.</strong> La risposta corretta è: <em>' + q.opts[q.ans] + '</em>. ' + q.exp;
+  }
+  results[current] = (idx === q.ans);
+  document.getElementById('nextBtn').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showScore();
+  }
+}
+
+function prevQuestion() {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+    // if was already answered, show result
+    if (results[current] !== undefined) {
+      const q = questions[current];
+      const buttons = document.querySelectorAll('.quiz-options button');
+      buttons.forEach(b => b.disabled = true);
+      answered = true;
+      const fb = document.getElementById('feedback');
+      if (results[current]) {
+        buttons[q.ans].classList.add('correct');
+        fb.className = 'quiz-feedback show correct';
+        fb.innerHTML = '<strong>Corretto!</strong> ' + q.exp;
+      } else {
+        // find which was wrong — not tracked, just show correct
+        buttons[q.ans].classList.add('correct');
+        fb.className = 'quiz-feedback show wrong';
+        fb.innerHTML = '<strong>Risposta errata.</strong> La risposta corretta è: <em>' + q.opts[q.ans] + '</em>. ' + q.exp;
+      }
+      document.getElementById('nextBtn').style.display = 'inline-block';
+    }
+  }
+}
+
+function showScore() {
+  const container = document.getElementById('quizContainer');
+  let msg = '';
+  if (score >= 27) msg = 'Ottimo! Conosci il Canzoniere alla perfezione.';
+  else if (score >= 20) msg = 'Buono! Qualche lacuna da colmare.';
+  else if (score >= 15) msg = 'Sufficiente. Rileggi le sezioni dove hai sbagliato.';
+  else msg = 'Insufficiente. Studia ancora il testo e riprova.';
+
+  container.innerHTML = `
+    <div class="quiz-score">
+      <h3>Quiz completato!</h3>
+      <div class="score-num">${score}<span style="font-size:1.5rem;color:var(--brown-light)">/${questions.length}</span></div>
+      <p>${msg}</p>
+      <br>
+      <button class="btn btn-gold" onclick="resetQuiz()">Ricomincia il quiz</button>
+    </div>
+  `;
+}
+
+function resetQuiz() {
+  current = 0; score = 0; results = []; answered = false;
+  renderQuestion();
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
